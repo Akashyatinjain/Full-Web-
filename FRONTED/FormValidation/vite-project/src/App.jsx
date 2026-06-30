@@ -1,0 +1,71 @@
+import { useState } from 'react'
+import { useForm } from "react-hook-form"
+
+import './App.css'
+
+function App() {
+  const {
+    register,
+    handleSubmit,
+    setError,
+    formState: { errors , isSubmitting },
+  } = useForm();
+
+
+  const delay=(d)=>{
+    return new Promise((resolve,reject)=>{
+      setTimeout(()=>{
+resolve()
+      },d*1000);
+    })
+  }
+  const onSubmit =async  (data) =>{
+   let r = await fetch("http://localhost:3000/", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data)
+   });
+    let res = await r.text();
+    console.log(data,res);
+    // if(data.username !== "Akash"){
+    //   setError("myform" , {message:"Your data is not avaiable or sign in for the data"})
+    // }
+    // if(data.username === "Lovely"){
+    //   setError("Blocked" , {message:"I dont like your name"})
+    // }
+
+  }
+
+  return (
+    <>
+    {isSubmitting && <div>Loading...</div>}
+      <div className="container">
+        <form action="" onSubmit={handleSubmit(onSubmit)}>
+          <input
+            placeholder='username'
+            type="text"
+            {...register("username", {
+              required:  { value: true,message: "This feild is required"},
+              minLength: { value: 3, message: "The min length is 3" },
+              maxLength: { value: 8, message: "The max length is 8" }
+            })}
+          />
+          {errors.username && <div className='red'>{errors.username.message}</div>}
+          <br />
+          <input placeholder='password' type="password" {...register("password",{
+            required:{value: true,message:"Passowrd is requried"},
+              minLength: { value: 3, message: "The min length is 3" }
+          })} />
+          {errors.password && <div className='red'>{errors.password.message}</div>}
+          <br />
+          <input disabled={isSubmitting} type="submit" name="submit" />
+            {errors.myform && <div className='red'>{errors.myform.message}</div>}
+            {errors.Blocked && <div className='red'>{errors.Blocked.message}</div>}
+
+        </form>
+      </div>
+    </>
+  )
+}
+
+export default App;

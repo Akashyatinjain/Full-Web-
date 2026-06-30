@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C++ Tutorials Home</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #2980b9;
+            --light-color: #ecf0f1;
+            --dark-color: #333;
+            --white: #fff;
+            --gray: #95a5a6;
+            --border-radius: 4px;
+            --box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: #f5f5f5;
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        #header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background-color: var(--primary-color);
+            color: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo-container {
+            height: 60px;
+            display: flex;
+            align-items: center;
+        }
+
+        #logo {
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* Navigation */
+        #menuToggle {
+            display: none;
+            background-color: var(--secondary-color);
+            color: var(--white);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        #menuToggle:hover {
+            background-color: var(--accent-color);
+        }
+
+        #mainNav ul {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 1rem;
+        }
+
+        #mainNav a {
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        #mainNav a:hover,
+        #mainNav a.active {
+            background-color: var(--secondary-color);
+        }
+
+        /* Search and Login */
+        .search-login-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+        }
+
+        .search-box input {
+            padding: 0.5rem;
+            border: 1px solid var(--gray);
+            border-radius: var(--border-radius) 0 0 var(--border-radius);
+            border-right: none;
+        }
+
+        .search-box button {
+            padding: 0.5rem 1rem;
+            background-color: var(--secondary-color);
+            color: var(--white);
+            border: none;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .search-box button:hover {
+            background-color: var(--accent-color);
+        }
+
+        .login-btn {
+            padding: 0.5rem 1rem;
+            background-color: var(--secondary-color);
+            color: var(--white);
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .login-btn:hover {
+            background-color: var(--accent-color);
+        }
+
+        /* Main Content Layout */
+        main {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 1rem;
+            gap: 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Sidebar */
+        #leftMenuToggle {
+            display: none;
+            background-color: var(--secondary-color);
+            color: var(--white);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            margin: 0.5rem;
+            transition: var(--transition);
+        }
+
+        #leftMenuToggle:hover {
+            background-color: var(--accent-color);
+        }
+
+        #leftsidebox {
+            flex: 0 0 250px;
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 1.5rem;
+            height: fit-content;
+        }
+
+        .sidebar-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .sidebar-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .sidebar-section h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .sidebar-section ul {
+            list-style: none;
+        }
+
+        .sidebar-section li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-section a {
+            display: block;
+            padding: 0.5rem;
+            color: var(--dark-color);
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .sidebar-section a:hover {
+            background-color: var(--light-color);
+            color: var(--secondary-color);
+        }
+
+        .sidebar-section a.active {
+            background-color: var(--secondary-color);
+            color: var(--white);
+        }
+
+        /* Content Container */
+        .content-box {
+            flex: 1;
+            min-width: 300px;
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .content-box h1 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        #LINE {
+            border: none;
+            height: 2px;
+            background-color: var(--primary-color);
+            margin: 1rem 0;
+        }
+
+        .content-box h2 {
+            color: var(--primary-color);
+            margin: 1.5rem 0 1rem;
+        }
+
+        .content-box h3 {
+            color: var(--primary-color);
+            margin: 1.5rem 0 1rem;
+        }
+
+        .content-box p {
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        /* Table Styles */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1.5rem;
+        }
+
+        th, td {
+            padding: 8px 12px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: var(--white);
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: var(--light-color);
+        }
+
+        /* Images */
+        .content-box img {
+            max-width: 100%;
+            height: auto;
+            margin: 1rem 0;
+            display: block;
+        }
+
+        /* Forum Posts */
+        .forum-post {
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .forum-post h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .forum-post p {
+            margin-bottom: 1rem;
+        }
+
+        .code-block {
+            background-color: #f4f4f4;
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            overflow-x: auto;
+            margin: 1rem 0;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        #footer {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 2rem 1rem;
+            text-align: center;
+            margin-top: 2rem;
+            width: 100%;
+            border-radius: var(--border-radius);
+        }
+
+        #footer h5 {
+            margin-bottom: 1rem;
+        }
+
+        #footer a {
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        #footer a:hover {
+            color: var(--secondary-color);
+        }
+
+        #footer footer {
+            margin: 0.5rem 0;
+            font-size: 0.9rem;
+        }
+
+        /* Navigation Button */
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 40px;
+            width: 120px;
+            background-color: var(--secondary-color);
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background-color: var(--accent-color);
+        }
+
+        .nav-btn h3 {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            #header {
+                position: relative;
+            }
+
+            #menuToggle {
+                display: block;
+                order: 1;
+            }
+
+            .logo-container {
+                order: 2;
+                margin-right: auto;
+            }
+
+            #mainNav {
+                order: 4;
+                width: 100%;
+                display: none;
+            }
+
+            #mainNav.active {
+                display: block;
+            }
+
+            #mainNav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .search-login-container {
+                order: 3;
+                width: 100%;
+                justify-content: flex-end;
+            }
+
+            #leftMenuToggle {
+                display: block;
+            }
+
+            #leftsidebox {
+                display: none;
+                width: 100%;
+            }
+
+            #leftsidebox.active {
+                display: block;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .search-box {
+                width: 100%;
+            }
+
+            .search-box input {
+                flex: 1;
+            }
+
+            .content-box {
+                padding: 1rem;
+            }
+
+            table {
+                font-size: 0.9rem;
+            }
+
+            th, td {
+                padding: 6px 8px;
+            }
+
+            #footer {
+                padding: 1.5rem 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            #header {
+                padding: 0.75rem;
+            }
+
+            .logo-container {
+                height: 50px;
+            }
+
+            .search-login-container {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+
+            .login-btn, .nav-btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            main {
+                padding: 0.75rem;
+            }
+
+            table {
+                font-size: 0.85rem;
+            }
+
+            th, td {
+                padding: 4px 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+  <header id="header">
+    <div class="logo-container">
+        <img src="./assests/Screenshot 2025-03-17 180941.png" alt="C++ Logo" id="logo">
+    </div>
+    
+    <button id="menuToggle" aria-label="Toggle navigation menu">☰ Menu</button>
+    
+    <nav id="mainNav">
+        <ul>
+            <li><a href="./article/Article.html"class="active" id="loginLink">Article</a></li>
+            <li><a href="./tutorials/tutASCII.html" class="active" id="loginLink">Tutorials</a></li>
+            <li><a href="./Refrence/Refrence.html" class="active" id="loginLink">Reference</a></li>
+            <li><a href="./Forum/forum.html"class="active" id="loginLink">Forum</a></li>
+        </ul>
+    </nav>
+    
+    <div class="search-login-container">
+        <div class="search-box">
+            <input type="text" placeholder="Search tutorials..." aria-label="Search tutorials">
+            <button type="submit">Search</button>
+        </div>
+        <a href="./login/LOGIN.HTML" class="login-btn" id="loginLink">Login</a>
+        <a href="./video.html" class="nav-btn">
+            <h3>Home</h3>
+        </a>
+    </div>
+</header>
+
+<!-- Main Content -->
+<main>
+    <button id="leftMenuToggle" aria-label="Toggle sidebar">☰ Categories</button>
+    
+    <aside id="leftsidebox">
+        <div class="sidebar-content">
+            <h3>C++ Tutorials</h3>
+            <div class="sidebar-section">
+                <h4>Categories</h4>
+                <ul>
+                    <li><a href="./tutorials/tutASCII.html" id="loginLink">Tutorial</a></li>
+                    <li><a href="./Refrence/Refrence.html" id="loginLink">Refrence</a></li>
+                    <li><a href="./article/Article.html" class="active" id="loginLink">Article</a></li>
+                    <li><a href="./Forum/forum.html" id="loginLink">Forum</a></li>
+                </ul>
+            </div>
+        </div>
+    </aside>
+    
+   <!-- Tutorials Section -->
+   <div class="content-box">
+     <h2>Tutorials</h2>
+     <hr id="LINE">
+     <p>C++ Language: Learn this versatile and powerful programming language. Includes detailed explanations of pointers, functions, classes, and templates, among others...</p>
+     <a href="./tutorials/tutASCII.html" class="nav-btn" style="width: 150px; margin-top: 1rem;">View Tutorials</a>
+   </div>
+
+   <!-- Reference Section -->
+   <div class="content-box">
+     <h2>Reference</h2>
+     <hr id="LINE">
+     <p>Description of the most important classes, functions, and objects of the Standard Language Library, with descriptive fully-functional short programs as examples. Browse the C++ Reference.</p>
+     <a href="./Refrence/Refrence.html" class="nav-btn" style="width: 150px; margin-top: 1rem;">View Reference</a>
+   </div>
+
+   <!-- Article Section -->
+   <div class="content-box">
+     <h2>Article</h2>
+     <hr id="LINE">
+     <p>User-contributed articles, organized into different categories. You can contribute your own articles!</p>
+     <a href="./article/Article.html" class="nav-btn" style="width: 150px; margin-top: 1rem;">Browse Articles</a>
+   </div>
+
+   <!-- Forum Section -->
+   <div class="content-box">
+     <h2>Latest Activity of Forum</h2>
+     <hr id="LINE">
+     
+     <!-- Forum Post 1 -->
+     <div class="forum-post">
+         <h3>Getter for enum member returns a copy of enum? [Beginners]</h3>
+         <div class="code-block">
+             <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+enum class MyEnum { VALUE1, VALUE2 };
+
+MyEnum getEnum() {
+    return MyEnum::VALUE1;
+}
+
+int main() {
+    MyEnum e = getEnum();
+    cout &lt;&lt; "Enum value: " &lt;&lt; static_cast&lt;int&gt;(e) &lt;&lt; endl;
+    return 0;
+}</code></pre>
+         </div>
+         <p>I came across something non-intuitive, found a solution, but don't fully understand why the solution works.</p>
+     </div>
+
+     <!-- Forum Post 2 -->
+     <div class="forum-post">
+         <h3>Use C++ 20 with Embarcadero [General C++ Programming]</h3>
+         <p>I have been using C++ Builder for some C projects. It works really well. However, I have been trying to run some code from a tutorial I want to follow, and I get errors when using C++20 features. Any advice on how to configure Embarcadero to support C++20?</p>
+     </div>
+
+     <!-- Forum Post 3 -->
+     <div class="forum-post">
+         <h3>Call of Templated Function with Explicit Template Argument Fails to Compile [General C++ Programming]</h3>
+         <div class="code-block">
+             <pre><code>template&lt;typename T, typename U&gt;
+void myFunction(T t, U u) {
+    // Function implementation
+}
+
+int main() {
+    myFunction&lt;int, double&gt;(5, 3.14); // Explicit template arguments
+    return 0;
+}</code></pre>
+         </div>
+         <p>Greetings, kind regards. May I please inquire why the compiler reports an error for the code below as indicated? Thank you kindly.</p>
+     </div>
+
+     <!-- Forum Post 4 -->
+     <div class="forum-post">
+         <h3>I Wrote a Cron Job! [Lounge]</h3>
+         <p>This is a continuation of "Finally switched to Linux Mint." Mint, by default, is constantly popping up notifications. I wrote a cron job to manage these notifications more effectively.</p>
+     </div>
+
+     <!-- Forum Post 5 -->
+     <div class="forum-post">
+         <h3>Random Story Time [Lounge] by Duthomhas</h3>
+         <p>I once went to McDonald's, way back when $5 was expensive, and bought food that totaled something like $6.85. I gave the cashier a five, two ones, and a dime...</p>
+     </div>
+
+     <!-- Forum Post 6 -->
+     <div class="forum-post">
+         <h3>Formatted Console Log with Datetime [Windows Programming]</h3>
+         <div class="code-block">
+             <pre><code>#include &lt;iostream&gt;
+#include &lt;iomanip&gt;
+#include &lt;ctime&gt;
+
+void Log(const char* format, ...) {
+    std::time_t t = std::time(nullptr);
+    std::tm tm = *std::localtime(&t);
+    std::cout &lt;&lt; std::put_time(&tm, "[%Y-%m-%d %H:%M:%S] ");
+
+    va_list args;
+    va_start(args, format);
+    std::vprintf(format, args);
+    va_end(args);
+}</code></pre>
+         </div>
+         <p>I'm working on a C++11 project that uses console logging (cout) at the moment. I created the following Log method to perform printf-style formatting with datetime.</p>
+     </div>
+     
+     <a href="./Forum/forum.html" class="nav-btn" style="width: 150px; margin-top: 1rem;">View Forum</a>
+   </div>
+
+   <div id="footer">
+    <h5><a href="./video.html" id="loginLink"> home page</a> |<a href="../privcypolicy/index.html" id="loginLink">Privacy policy</a></h5>
+    <footer>© cplusplus.com, 2000-2023 - All rights reserved - v3.3.4s</footer>
+    <footer>Spotted an error? contact us</footer>
+  </div>
+
+   <script>
+     // Set a flag in localStorage when the Login button is clicked
+     function setLoginFlag() {
+       localStorage.setItem('loginPageVisited', 'true');
+     }
+
+     // Check if the login page has been visited
+     window.onload = function() {
+       if (localStorage.getItem('loginPageVisited') === 'true') {
+         // Remove the Login button
+         document.getElementById('login').remove();
+         // Clear the flag (optional, if you want to reset the state)
+         localStorage.removeItem('loginPageVisited');
+       }
+     };
+   </script>
+   <script>
+    // Toggle navigation menu
+    document.getElementById("menuToggle").addEventListener("click", function () {
+        document.getElementById("mainNav").classList.toggle("active");
+    });
+    
+    // Toggle left sidebar
+    document.getElementById("leftMenuToggle").addEventListener("click", function() {
+        document.getElementById("leftsidebox").classList.toggle("active");
+    });
+   </script>
+</body>
+</html>
